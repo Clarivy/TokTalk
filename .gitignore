@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Local model checkouts / caches
+/Qwen3-Omni-*/
+third_party/
+
+# TokTalk binary assets (download separately, see docs/toktalk.md#assets)
+toktalk/assets/model/*.ckpt
+toktalk/assets/model/*.safetensors
+toktalk/assets/flame/
+
+# Machine-specific environment and local agent instructions
+scripts/env.local.sh
+AGENTS.md
+CLAUDE.md
+
+# Run artifacts
+logs/
+outputs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

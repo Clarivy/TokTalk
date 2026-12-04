@@ -1,0 +1,33 @@
+# TokTalk inference model config (self-contained, no external paths).
+toktalk_model: !new:toktalk.vendor.cosyvoice.flow.flow_matching.ConditionalCFM
+    in_channels: 240
+    n_spks: 1
+    spk_emb_dim: 80
+    cfm_params: !new:omegaconf.DictConfig
+        content:
+            sigma_min: 1e-06
+            solver: "euler"
+            t_scheduler: "cosine"
+            training_cfg_rate: 0.2
+            inference_cfg_rate: 0.2
+            reg_loss_type: "l1"
+    estimator: !new:toktalk.vendor.cosyvoice.flow.decoder.ConditionalDecoder
+        in_channels: 648
+        out_channels: 56
+        channels: [256, 256]
+        dropout: 0
+        attention_head_dim: 64
+        n_blocks: 4
+        num_mid_blocks: 12
+        num_heads: 8
+        act_fn: "gelu"
+    style_encoder: !new:toktalk.nn.style_encoder.StyleEncoder
+        in_channels: 56
+
+data:
+    max_len: 100
+    face_fps: 25
+    param_names:
+        - "exp_params"
+        - "jaw_params"
+        - "head_rotation"

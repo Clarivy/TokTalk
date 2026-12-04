@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toktalk"
+version = "0.1.0"
+description = "TokTalk: talking-head (FLAME) animation driven by Qwen3-Omni speech tokens, with a realtime web demo."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.5",  # >= 2.9 recommended (grouped GEMM for MoE prefill)
+    "transformers>=5.0,<5.13",  # toktalk.fastgen follows the Qwen3-Omni modules of 5.12; later releases (e.g. 5.25) break it
+    "accelerate",
+    "qwen-omni-utils",
+    "numpy",
+    "scipy",
+    "soundfile",
+    "safetensors",
+    "HyperPyYAML>=1.2.2",
+    "omegaconf>=2.3",
+    "diffusers>=0.32",
+    "einops>=0.7",
+]
+
+[project.optional-dependencies]
+realtime = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+demo = ["gradio>=5.0"]
+# MP4 rendering (Gradio demo / offline scripts) also needs nvdiffrast, which is not on PyPI:
+#   pip install --no-build-isolation git+https://github.com/NVlabs/nvdiffrast.git   (or scripts/install.sh)
+dev = ["pytest>=7", "httpx", "ruff>=0.6"]
+all = ["toktalk[realtime,demo,dev]"]
+
+[project.scripts]
+toktalk-realtime = "toktalk.realtime.server:main"
+
+[project.urls]
+"Qwen3-Omni" = "https://github.com/QwenLM/Qwen3-Omni"
+
+[tool.setuptools.packages.find]
+include = ["toktalk*"]
+
+[tool.setuptools.package-data]
+toktalk = [
+    "assets/README.md",
+    "assets/model/config.yaml",
+    "assets/stats/*.npz",
+    "assets/styles/*.npz",
+    "realtime/static/*",
+    "vendor/*/LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: needs a CUDA GPU and the TokTalk/FLAME assets"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["toktalk/vendor", "toktalk/render/flame_utils.py", "third_party", "web_demo.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["toktalk"]
