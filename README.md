@@ -1,5 +1,8 @@
 # TokTalk: a realtime talking head for Qwen3-Omni
 
+[![Project page](https://img.shields.io/badge/Project-Page-blue)](https://www.cs.toronto.edu/~zhaoqi/toktalk/)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Weights-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Clarive/TokTalk)
+
 TokTalk animates a 3D [FLAME](https://flame.is.tue.mpg.de) face directly from the **speech tokens**
 of [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni). It predicts lips, jaw, expression and head
 motion from the talker's codec frames rather than from the synthesized waveform, so the face
